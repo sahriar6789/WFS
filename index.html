@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="css/leaflet.css">
+        <link rel="stylesheet" href="css/qgis2web.css">
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        </style>
+        <title></title>
+    </head>
+    <body>
+        <div id="map">
+        </div>
+        <script src="js/qgis2web_expressions.js"></script>
+        <script src="js/leaflet.js"></script>
+        <script src="js/leaflet.rotatedMarker.js"></script>
+        <script src="js/leaflet.pattern.js"></script>
+        <script src="js/leaflet-hash.js"></script>
+        <script src="js/Autolinker.min.js"></script>
+        <script src="js/rbush.min.js"></script>
+        <script src="js/labelgun.min.js"></script>
+        <script src="js/labels.js"></script>
+        <script src="data/6_Reserve_Teknaf_1_46Nshp_0.js"></script>
+        <script>
+        var map = L.map('map', {
+            zoomControl:true, maxZoom:28, minZoom:1
+        }).fitBounds([[20.983806653,92.1701372237],[21.0320369341,92.2594715787]]);
+        var hash = new L.Hash(map);
+        map.attributionControl.addAttribution('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a>');
+        var bounds_group = new L.featureGroup([]);
+        var basemap0 = L.tileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="http://openstreetmap.org">OpenStreetMap</a> contributors,<a href="http://creativecommons.org/licenses/by-sa/2.0/">CC-BY-SA</a>',
+            maxZoom: 28
+        });
+        basemap0.addTo(map);
+        function setBounds() {
+        }
+        function pop_6_Reserve_Teknaf_1_46Nshp_0(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <th scope="row">F_Code</th>\
+                        <td>' + (feature.properties['F_Code'] !== null ? Autolinker.link(String(feature.properties['F_Code'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SubType'] !== null ? Autolinker.link(String(feature.properties['SubType'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['F_Type'] !== null ? Autolinker.link(String(feature.properties['F_Type'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['ZilaCode'] !== null ? Autolinker.link(String(feature.properties['ZilaCode'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['ZilaName'] !== null ? Autolinker.link(String(feature.properties['ZilaName'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['dUpazila'] !== null ? Autolinker.link(String(feature.properties['dUpazila'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['UpazilaNam'] !== null ? Autolinker.link(String(feature.properties['UpazilaNam'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['MouzaCode'] !== null ? Autolinker.link(String(feature.properties['MouzaCode'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">MouzaName</th>\
+                        <td>' + (feature.properties['MouzaName'] !== null ? Autolinker.link(String(feature.properties['MouzaName'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['JLNo'] !== null ? Autolinker.link(String(feature.properties['JLNo'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">MouzaSheet</th>\
+                        <td>' + (feature.properties['MouzaSheet'] !== null ? Autolinker.link(String(feature.properties['MouzaSheet'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Scale'] !== null ? Autolinker.link(String(feature.properties['Scale'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['RefMapType'] !== null ? Autolinker.link(String(feature.properties['RefMapType'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['SheetType'] !== null ? Autolinker.link(String(feature.properties['SheetType'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <th scope="row">PlotNo</th>\
+                        <td>' + (feature.properties['PlotNo'] !== null ? Autolinker.link(String(feature.properties['PlotNo'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Area_acr'] !== null ? Autolinker.link(String(feature.properties['Area_acr'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Pattern'] !== null ? Autolinker.link(String(feature.properties['Pattern'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Owner'] !== null ? Autolinker.link(String(feature.properties['Owner'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Landuse'] !== null ? Autolinker.link(String(feature.properties['Landuse'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['GeoCode'] !== null ? Autolinker.link(String(feature.properties['GeoCode'])) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Remarks'] !== null ? Autolinker.link(String(feature.properties['Remarks'])) : '') + '</td>\
+                    </tr>\
+                </table>';
+            layer.bindPopup(popupContent, {maxHeight: 400});
+        }
+
+        function style_6_Reserve_Teknaf_1_46Nshp_0_0() {
+            return {
+                pane: 'pane_6_Reserve_Teknaf_1_46Nshp_0',
+                opacity: 1,
+                color: 'rgba(0,0,0,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(211,248,116,1.0)',
+            }
+        }
+        map.createPane('pane_6_Reserve_Teknaf_1_46Nshp_0');
+        map.getPane('pane_6_Reserve_Teknaf_1_46Nshp_0').style.zIndex = 400;
+        map.getPane('pane_6_Reserve_Teknaf_1_46Nshp_0').style['mix-blend-mode'] = 'normal';
+        var layer_6_Reserve_Teknaf_1_46Nshp_0 = new L.geoJson(json_6_Reserve_Teknaf_1_46Nshp_0, {
+            attribution: '<a href=""></a>',
+            pane: 'pane_6_Reserve_Teknaf_1_46Nshp_0',
+            onEachFeature: pop_6_Reserve_Teknaf_1_46Nshp_0,
+            style: style_6_Reserve_Teknaf_1_46Nshp_0_0,
+        });
+        bounds_group.addLayer(layer_6_Reserve_Teknaf_1_46Nshp_0);
+        map.addLayer(layer_6_Reserve_Teknaf_1_46Nshp_0);
+        setBounds();
+        </script>
+    </body>
+</html>
